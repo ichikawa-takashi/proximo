@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABOUT US | PROXIMO | プロキシモ・スピリッツ・ジャパン</title>
+  <script>
+    // アニメーションする要素を最初の描画から隠しておく（ちらつき防止）。JSが動かなかった時は表示に戻す
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("is-anim");
+      window.addEventListener("load", function () {
+        if (!window.isFadeReady) {
+          document.documentElement.classList.remove("is-anim");
+        }
+      });
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.typekit.net/hbl1fgu.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <header class="header">
+    <div class="header__logo">
+      <a class="header__logo-link" href="./">
+        <img src="./img/logo.svg" alt="PROXIMO" width="200" height="38">
+      </a>
+    </div>
+    <nav class="header__nav" aria-label="メインメニュー">
+      <a class="header__link" href="./about.html">ABOUT US</a>
+      <a class="header__link" href="./#brands">OUR BRANDS</a>
+      <a class="header__sns" href="#">
+        <img src="./img/icon_instagram.svg" alt="Instagram" width="20" height="20">
+      </a>
+      <a class="header__contact" href="#">CONTACT</a>
+    </nav>
+    <button class="header__hamburger js-hamburger" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="drawer">
+      <span class="header__hamburger-line"></span>
+      <span class="header__hamburger-line"></span>
+    </button>
+  </header>
+
+  <div class="drawer js-drawer" id="drawer">
+    <nav class="drawer__nav" aria-label="スマートフォンメニュー">
+      <a class="drawer__link" href="./about.html">ABOUT US</a>
+      <a class="drawer__link" href="./#brands">OUR BRANDS</a>
+      <a class="drawer__link" href="https://proximospirits.com/" target="_blank" rel="noopener noreferrer">GLOBAL SITE</a>
+      <a class="drawer__sns" href="#">
+        <img src="./img/icon_instagram.svg" alt="Instagram" width="20" height="20">
+      </a>
+      <a class="drawer__contact" href="#">CONTACT</a>
+    </nav>
+  </div>
+
+  <main>
+    <section class="about-hero">
+      <h1 class="about-hero__title fade-up js-fade-up">ABOUT US</h1>
+      <p class="about-hero__lead fade-up js-fade-up">プロキシモ・ジャパンは、世界のスピリッツブランドを展開する Proximo Spirits の日本法人です。</p>
+      <p class="about-hero__text fade-up js-fade-up">
+        「クエルボ」「1800 テキーラ」「ブッシュミルズ」をはじめ、<br class="pc">伝統と革新を兼ね備えた個性豊かなブランドを日本に届けています。<br>
+        「Proximo」は、スペイン語で「次」を意味する言葉。<br>
+        受け継がれてきた造り手の情熱とクラフトマンシップを大切にしながら、<br class="pc">それぞれのお酒が持つ文化や物語を伝え、新しい楽しみ方やブランド体験を提案していきます。
+      </p>
+    </section>
+
+    <section class="message">
+      <h2 class="message__title fade-up js-fade-up">受け継がれる伝統、<br class="sp">進化し続ける未来</h2>
+      <p class="message__text fade-up js-fade-up">私たちは、創業者たちの情熱とクラフトマンシップを受け継ぎながら、時代とともに変化する消費者の嗜好や市場のニーズに柔軟に応え、持続可能な成長を目指しています。歴史と伝統を大切にしながら、絶えず進化を続け、新たな価値を創造していきます。</p>
+    </section>
+
+    <section class="company">
+      <h2 class="company__title fade-up js-fade-up">COMPANY INFO</h2>
+      <dl class="company__list fade-up js-fade-up">
+        <div class="company__row">
+          <dt class="company__term">会社名</dt>
+          <dd class="company__desc">プロキシモ・ジャパン株式会社</dd>
+        </div>
+        <div class="company__row">
+          <dt class="company__term">住所</dt>
+          <dd class="company__desc">〒150-0013<br>東京都渋谷区恵比寿一丁目5番9号&nbsp; <br class="sp">SG恵比寿ビル8階</dd>
+        </div>
+        <div class="company__row">
+          <dt class="company__term">代表者名</dt>
+          <dd class="company__desc company__desc--name">ロリー・ブルエット</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="footer__logo" href="./">
+      <img src="./img/logo.svg" alt="PROXIMO" width="200" height="38">
+    </a>
+    <div class="footer__body">
+      <nav class="footer__nav" aria-label="フッターメニュー">
+        <a class="footer__link" href="./about.html">ABOUT US</a>
+        <a class="footer__link" href="./#brands">OUR BRANDS</a>
+        <a class="footer__link footer__link--global" href="https://proximospirits.com/" target="_blank" rel="noopener noreferrer">
+          GLOBAL SITE
+          <img class="footer__link-icon" src="./img/icon_global.svg" alt="" width="24" height="24">
+        </a>
+        <a class="footer__sns" href="#">
+          <img src="./img/icon_instagram.svg" alt="Instagram" width="20" height="20">
+        </a>
+        <a class="footer__contact" href="#">CONTACT</a>
+      </nav>
+      <div class="footer__sub">
+        <a class="footer__policy" href="#">Privacy Policy</a>
+        <small class="footer__copy">© 2026<span class="footer__copy-name">Proximo Spirits Japan.</span></small>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/jquery.min.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/gsap.js"></script>
+</body>
+
+</html>

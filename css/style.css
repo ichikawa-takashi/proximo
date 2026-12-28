@@ -227,12 +227,11 @@ select::-ms-expand {
     transform: translateY(0);
   }
 }
-.fade-up {
+.is-anim .fade-up:not(.fade-up--show) {
   opacity: 0;
 }
 
 .fade-up--show {
-  opacity: 1;
   animation: fade-up 2s cubic-bezier(0.19, 1, 0.22, 1) backwards;
 }
 
@@ -318,7 +317,7 @@ select::-ms-expand {
   font-weight: 400;
   color: #ffffff;
   background-color: #ce834e;
-  padding: 0.453125rem 1.046875rem 0.171875rem 1.5rem;
+  padding: 0.359375rem 1.234375rem 0.265625rem 1.3125rem;
   margin-left: 0.90625rem;
   transition: opacity 0.3s;
 }
@@ -403,7 +402,7 @@ select::-ms-expand {
   font-weight: 400;
   color: #ffffff;
   background-color: #ce834e;
-  padding: 0.5rem 1.5rem;
+  padding: 0.546875rem 1.46875rem 0.453125rem 1.53125rem;
 }
 
 /*--------------------------------
@@ -433,8 +432,9 @@ ABOUT US
 .about {
   background: linear-gradient(180deg, #e19b49 0%, #c97c50 100%);
   color: #ffffff;
-  padding: 2.875rem 1rem 2.54375rem;
+  padding: 2.8125rem 1rem 2.54375rem;
   overflow: hidden;
+  overflow: clip;
 }
 @media screen and (min-width: 768px) {
   .about {
@@ -459,7 +459,7 @@ ABOUT US
 @media screen and (min-width: 768px) {
   .about__body {
     width: 30.5625rem;
-    padding-top: 1.8125rem;
+    padding-top: 1.75rem;
   }
 }
 
@@ -481,13 +481,13 @@ ABOUT US
   font-size: 1rem;
   line-height: 1.8125;
   font-weight: 400;
-  margin-top: 1.3125rem;
+  margin-top: 1.375rem;
 }
 @media screen and (min-width: 768px) {
   .about__text {
     font-size: 1.25rem;
     line-height: 1.8;
-    margin-top: 1rem;
+    margin-top: 1.0625rem;
   }
 }
 
@@ -557,6 +557,10 @@ ABOUT US
   grid-area: 1/1;
 }
 
+.is-anim .about__stack:not(.is-ready) .about__card {
+  visibility: hidden;
+}
+
 .about__card--01 {
   width: 92.4528301887%;
   margin-top: 3.9832285115%;
@@ -577,12 +581,12 @@ OUR BRANDS
 --------------------------------*/
 .brands {
   background-color: #fafafa;
-  padding: 2.875rem 0 2.125rem;
+  padding: 2.8125rem 0 2.125rem;
 }
 @media screen and (min-width: 768px) {
   .brands {
     background-color: #ffffff;
-    padding: 6.125rem 0 4.6125rem;
+    padding: 6.0625rem 0 4.6125rem;
   }
 }
 
@@ -646,13 +650,22 @@ OUR BRANDS
   }
 }
 
-.brands__img {
-  margin-top: 1.25rem;
+.brands__img-link {
+  display: block;
+  margin-top: 1.3125rem;
+  overflow: hidden;
 }
 @media screen and (min-width: 768px) {
-  .brands__img {
-    margin-top: 1.3125rem;
+  .brands__img-link {
+    margin-top: 1.375rem;
   }
+}
+
+.brands__img {
+  transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.brands__item:has(a:hover) .brands__img {
+  transform: scale(1.05);
 }
 
 .brands__body {
@@ -681,7 +694,7 @@ OUR BRANDS
   margin-left: auto;
   transition: opacity 0.3s;
 }
-.brands__more:hover {
+.brands__item:has(a:hover) .brands__more {
   opacity: 0.6;
 }
 @media screen and (min-width: 768px) {
@@ -706,7 +719,7 @@ OUR BRANDS
 .brands__more-line {
   transform-origin: left center;
 }
-.brands__more:hover .brands__more-line {
+.brands__item:has(a:hover) .brands__more-line {
   animation: line-extend 0.6s ease-out;
 }
 
@@ -747,6 +760,8 @@ GLOBAL SITE
   line-height: 1.1666666667;
   letter-spacing: 0.1em;
   font-weight: 400;
+  margin-top: -0.0625rem;
+  margin-bottom: 0.0625rem;
 }
 @media screen and (min-width: 768px) {
   .global__text {
@@ -830,6 +845,206 @@ GLOBAL SITE
 }
 
 /*--------------------------------
+ABOUT USページ：メインビジュアル
+--------------------------------*/
+.about-hero {
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.3) 100%), url("../img/about_hero.webp") 50% 0/auto 40.5rem no-repeat;
+  color: #ffffff;
+  text-align: center;
+  padding: 5.5625rem 1rem 3.5625rem;
+}
+@media screen and (min-width: 768px) {
+  .about-hero {
+    background-position: 0 0, 0 66.4%;
+    background-size: auto, cover;
+    padding: 13.3125rem 1.5rem 7.5625rem;
+  }
+}
+
+.about-hero__title {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 2rem;
+  line-height: 1.15625;
+  letter-spacing: 0.1em;
+  font-weight: 400;
+  text-indent: 0.1em;
+}
+@media screen and (min-width: 768px) {
+  .about-hero__title {
+    font-size: 2.5rem;
+    line-height: 1.15;
+  }
+}
+
+.about-hero__lead {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  font-weight: 700;
+  margin-top: 1.375rem;
+}
+@media screen and (min-width: 768px) {
+  .about-hero__lead {
+    font-size: 1.5rem;
+    line-height: 1.7916666667;
+    font-weight: 500;
+    margin-top: 2.9375rem;
+  }
+}
+
+.about-hero__text {
+  font-size: 0.875rem;
+  line-height: 1.9285714286;
+  font-weight: 700;
+  text-align: left;
+  text-spacing-trim: space-all;
+  margin-top: 1.0625rem;
+}
+@media screen and (min-width: 768px) {
+  .about-hero__text {
+    font-size: 1.5rem;
+    line-height: 1.7916666667;
+    font-weight: 500;
+    text-align: center;
+    margin-top: 1.4375rem;
+  }
+}
+
+/*--------------------------------
+ABOUT USページ：メッセージ
+--------------------------------*/
+.message {
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.6) 100%), url("../img/about_message.webp") 50% 60%/auto 200% no-repeat;
+  color: #ffffff;
+  padding: 4.78125rem 1rem 5.03125rem;
+}
+@media screen and (min-width: 768px) {
+  .message {
+    background-size: auto, cover;
+    padding: 7.25rem 1.5rem 9.6875rem;
+  }
+}
+
+.message__title {
+  font-size: 2rem;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  font-weight: 400;
+  color: #ce834e;
+  text-align: center;
+  text-indent: 0.1em;
+}
+@media screen and (min-width: 768px) {
+  .message__title {
+    font-size: 3rem;
+    line-height: 1.5;
+    text-indent: 0;
+  }
+}
+
+.message__text {
+  font-size: 0.875rem;
+  line-height: 2;
+  font-weight: 400;
+  margin-top: 1.1875rem;
+}
+@media screen and (min-width: 768px) {
+  .message__text {
+    font-size: 1.25rem;
+    line-height: 1.8;
+    text-align: center;
+    max-width: 51.1875rem;
+    margin-top: 1.8125rem;
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+
+/*--------------------------------
+ABOUT USページ：会社情報
+--------------------------------*/
+.company {
+  background-color: #fafafa;
+  padding: 2.78125rem 1rem 2.5rem;
+}
+@media screen and (min-width: 768px) {
+  .company {
+    background-color: #ffffff;
+    padding: 5.5rem 1.5rem 7.5rem;
+  }
+}
+
+.company__title {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 2rem;
+  line-height: 1.15625;
+  letter-spacing: 0.1em;
+  font-weight: 400;
+  color: #ce834e;
+  text-align: center;
+  text-indent: 0.1em;
+}
+@media screen and (min-width: 768px) {
+  .company__title {
+    font-size: 3rem;
+    line-height: 1.1458333333;
+  }
+}
+
+.company__list {
+  max-width: 31.25rem;
+  margin-top: 0.40625rem;
+  margin-right: auto;
+  margin-left: auto;
+}
+@media screen and (min-width: 768px) {
+  .company__list {
+    max-width: 50rem;
+    margin-top: 1.5625rem;
+  }
+}
+
+.company__row {
+  display: grid;
+  grid-template-columns: 6.75rem 1fr;
+  border-bottom: 1px solid #ce834e;
+  padding: 1.0625rem 0 0.875rem;
+}
+@media screen and (min-width: 768px) {
+  .company__row {
+    grid-template-columns: 13.75rem 1fr;
+    padding: 1.5rem 0 1.4375rem 5rem;
+  }
+}
+
+.company__term {
+  font-size: 0.875rem;
+  line-height: 1.7857142857;
+  font-weight: 500;
+}
+@media screen and (min-width: 768px) {
+  .company__term {
+    font-size: 1.125rem;
+    line-height: 1.7777777778;
+  }
+}
+
+.company__desc {
+  font-size: 0.875rem;
+  line-height: 1.7857142857;
+  font-weight: 400;
+}
+@media screen and (min-width: 768px) {
+  .company__desc {
+    font-size: 1.125rem;
+    line-height: 1.7777777778;
+  }
+}
+
+.company__desc--name {
+  margin-top: -0.0625rem;
+}
+
+/*--------------------------------
 フッター
 --------------------------------*/
 .footer {
@@ -887,7 +1102,7 @@ GLOBAL SITE
   letter-spacing: 0.1em;
   font-weight: 400;
   color: #ffffff;
-  padding: 0.6875rem 0.6875rem 0.6875rem 0.78125rem;
+  padding: 0.625rem 0.6875rem 0.75rem 0.78125rem;
   transition: opacity 0.3s;
 }
 .footer__link:hover {
@@ -895,7 +1110,7 @@ GLOBAL SITE
 }
 @media screen and (min-width: 768px) {
   .footer__link {
-    padding: 0.3125rem 0.71875rem 0.1875rem;
+    padding: 0.25rem 0.71875rem;
   }
 }
 
@@ -907,8 +1122,8 @@ GLOBAL SITE
 
 .footer__link-icon {
   width: 1.5rem;
-  margin-top: -0.25rem;
-  margin-bottom: -0.125rem;
+  margin-top: -0.1875rem;
+  margin-bottom: -0.1875rem;
 }
 
 .footer__sns {
@@ -934,7 +1149,7 @@ GLOBAL SITE
   font-weight: 400;
   color: #ffffff;
   background-color: #ce834e;
-  padding: 0.25rem 1rem 0.125rem 1.25rem;
+  padding: 0.1875rem 1.09375rem 0.1875rem 1.15625rem;
   transition: opacity 0.3s;
 }
 .footer__contact:hover {
