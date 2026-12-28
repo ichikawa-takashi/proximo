@@ -122,6 +122,29 @@ jQuery(function ($) { // この中であればWordpressでも「$」が使用可
         mqPc.addEventListener("change", toggleSlider);
     }
 
+    // ブランドページのPRODUCTS：サムネイル・ドットで切り替わる商品画像スライダー
+    document.querySelectorAll(".js-product-slider").forEach(function (slider) {
+        if (!window.Swiper) return;
+
+        const productSwiper = new Swiper(slider.querySelector(".js-product-main"), {
+            pagination: {
+                el: slider.querySelector(".js-product-pagination"),
+                clickable: true,
+                bulletClass: "products__dot",
+                bulletActiveClass: "products__dot--active",
+            },
+            a11y: {
+                paginationBulletMessage: "{{index}}枚目の画像を表示",
+            },
+        });
+
+        slider.querySelectorAll(".js-product-thumb").forEach(function (thumb, index) {
+            thumb.addEventListener("click", function () {
+                productSwiper.slideTo(index);
+            });
+        });
+    });
+
     // フッター上の画像群：マーキー（data-reverseがある行は逆方向に流れる）
     const MARQUEE_SPEED = 5000; // 画像1枚分が流れる時間（ミリ秒）。大きいほどゆっくり
     const mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)");

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOBEL | PROXIMO | プロキシモ・スピリッツ・ジャパン</title>
+  <script>
+    // アニメーションする要素を最初の描画から隠しておく（ちらつき防止）。JSが動かなかった時は表示に戻す
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("is-anim");
+      window.addEventListener("load", function () {
+        if (!window.isFadeReady) {
+          document.documentElement.classList.remove("is-anim");
+        }
+      });
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.typekit.net/hbl1fgu.css">
+  <link rel="stylesheet" href="./css/swiper-bundle.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <header class="header">
+    <div class="header__logo">
+      <a class="header__logo-link" href="./">
+        <img src="./img/logo.svg" alt="PROXIMO" width="200" height="38">
+      </a>
+    </div>
+    <nav class="header__nav" aria-label="メインメニュー">
+      <a class="header__link" href="./about.html">ABOUT US</a>
+      <a class="header__link" href="./#brands">OUR BRANDS</a>
+      <a class="header__sns" href="#">
+        <img src="./img/icon_instagram.svg" alt="Instagram" width="20" height="20">
+      </a>
+      <a class="header__contact" href="#">CONTACT</a>
+    </nav>
+    <button class="header__hamburger js-hamburger" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="drawer">
+      <span class="header__hamburger-line"></span>
+      <span class="header__hamburger-line"></span>
+    </button>
+  </header>
+
+  <div class="drawer js-drawer" id="drawer">
+    <nav class="drawer__nav" aria-label="スマートフォンメニュー">
+      <a class="drawer__link" href="./about.html">ABOUT US</a>
+      <a class="drawer__link" href="./#brands">OUR BRANDS</a>
+      <a class="drawer__link" href="https://proximospirits.com/" target="_blank" rel="noopener noreferrer">GLOBAL SITE</a>
+      <a class="drawer__sns" href="#">
+        <img src="./img/icon_instagram.svg" alt="Instagram" width="20" height="20">
+      </a>
+      <a class="drawer__contact" href="#">CONTACT</a>
+    </nav>
+  </div>
+
+  <main>
+    <section class="brand-hero brand-hero--dobel">
+      <h1 class="brand-hero__title fade-up js-fade-up">DOBEL</h1>
+      <p class="brand-hero__lead fade-up js-fade-up">伝統を受け継ぎ、<br class="sp">テキーラの可能性をひらく</p>
+      <p class="brand-hero__text fade-up js-fade-up">
+        ドーベルは、250年以上にわたるテキーラづくりの知識と技術を受け継ぐ、フアン・ドーベルが生み出したテキーラブランドです。メキシコ・ハリスコ州の家族所有の単一農園で育てたブルーアガベを100％使用し、職人の技と革新的な発想を融合しています。<br>
+        独自のろ過技術によって、熟成の奥深さと澄んだ透明感を兼ね備える「クリスタリーノ」を生み出したことでも知られています。豊かな香りと、なめらかな口当たり。ひと口ずつ味わうことで、その繊細な表情が広がります。
+      </p>
+      <div class="brand-hero__links fade-up js-fade-up">
+        <a class="brand-hero__link" href="#">
+          <span class="brand-hero__link-text">DOBEL公式 Instagram</span>
+          <svg class="brand-hero__link-icon" viewBox="0 0 15 15" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M6 2.5H.5v12h12V9" stroke-linejoin="round" />
+            <path d="M7 .5h7.5V8M14.5 .5l-8 8" />
+          </svg>
+        </a>
+        <a class="brand-hero__link brand-hero__link--product" href="#">
+          <span class="brand-hero__link-text">商品専用ページ</span>
+          <svg class="brand-hero__link-icon" viewBox="0 0 15 15" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M6 2.5H.5v12h12V9" stroke-linejoin="round" />
+            <path d="M7 .5h7.5V8M14.5 .5l-8 8" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="products">
+      <h2 class="products__title fade-up js-fade-up">PRODUCTS</h2>
+      <ul class="products__list">
+        <li class="products__item fade-up js-fade-up">
+          <div class="products__media js-product-slider">
+            <div class="products__slider swiper js-product-main">
+              <div class="swiper-wrapper">
+                <img class="products__img swiper-slide" src="./img/dobel_bottle.webp" alt="ドーベル ディアマンテ" width="600" height="598">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-agave.webp" alt="アガベの葉に囲まれたボトル" width="480" height="360">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-cocktail.webp" alt="屋外のテーブルに置かれたボトルとカクテル" width="480" height="360">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-night.webp" alt="薄暗い室内に置かれたボトル" width="480" height="360">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-chair.webp" alt="木製の椅子に置かれたボトルとグラス" width="480" height="360">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-mill.webp" alt="アガベを挽く石臼とボトル" width="480" height="360">
+              </div>
+            </div>
+            <div class="products__thumbs">
+              <button class="products__thumb js-product-thumb" type="button" aria-label="1枚目の画像を表示">
+                <img src="./img/dobel_thumb-bottle.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="2枚目の画像を表示">
+                <img src="./img/dobel_thumb-agave.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="3枚目の画像を表示">
+                <img src="./img/dobel_thumb-cocktail.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="4枚目の画像を表示">
+                <img src="./img/dobel_thumb-night.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="5枚目の画像を表示">
+                <img src="./img/dobel_thumb-chair.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="6枚目の画像を表示">
+                <img src="./img/dobel_thumb-mill.webp" alt="" width="112" height="112">
+              </button>
+            </div>
+            <div class="products__pagination js-product-pagination"></div>
+          </div>
+          <div class="products__body">
+            <h3 class="products__name">ドーベル ディアマンテ</h3>
+            <p class="products__text">レポサド、アネホ、エクストラアネホをブレンドし、独自のろ過技術で澄んだ透明感<br class="pc">を引き出した、ドーベルを象徴するクリスタリーノ。オークやバニラにシナモン、アーモンドの香りが重なり、熟成由来の豊かさとなめらかな口当たりを楽しめます。</p>
+          </div>
+        </li>
+        <li class="products__item fade-up js-fade-up">
+          <div class="products__media js-product-slider">
+            <div class="products__slider swiper js-product-main">
+              <div class="swiper-wrapper">
+                <img class="products__img swiper-slide" src="./img/dobel_bottle.webp" alt="ドーベル アネホ" width="600" height="598">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-agave.webp" alt="アガベの葉に囲まれたボトル" width="480" height="360">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-cocktail.webp" alt="屋外のテーブルに置かれたボトルとカクテル" width="480" height="360">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-night.webp" alt="薄暗い室内に置かれたボトル" width="480" height="360">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-chair.webp" alt="木製の椅子に置かれたボトルとグラス" width="480" height="360">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-mill.webp" alt="アガベを挽く石臼とボトル" width="480" height="360">
+              </div>
+            </div>
+            <div class="products__thumbs">
+              <button class="products__thumb js-product-thumb" type="button" aria-label="1枚目の画像を表示">
+                <img src="./img/dobel_thumb-bottle.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="2枚目の画像を表示">
+                <img src="./img/dobel_thumb-agave.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="3枚目の画像を表示">
+                <img src="./img/dobel_thumb-cocktail.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="4枚目の画像を表示">
+                <img src="./img/dobel_thumb-night.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="5枚目の画像を表示">
+                <img src="./img/dobel_thumb-chair.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="6枚目の画像を表示">
+                <img src="./img/dobel_thumb-mill.webp" alt="" width="112" height="112">
+              </button>
+            </div>
+            <div class="products__pagination js-product-pagination"></div>
+          </div>
+          <div class="products__body">
+            <h3 class="products__name">ドーベル アネホ</h3>
+            <p class="products__text">アメリカンオーク樽で熟成した、奥行きのある味わいのアネホ。トーストしたオーク、バニラ、キャラメルを思わせる香りに、アガベの甘みとスパイスが重なります。なめらかな口当たりと豊かな余韻を、ストレートでゆっくりとお楽しみください。</p>
+          </div>
+        </li>
+        <li class="products__item fade-up js-fade-up">
+          <div class="products__media js-product-slider">
+            <div class="products__slider swiper js-product-main">
+              <div class="swiper-wrapper">
+                <img class="products__img swiper-slide" src="./img/dobel_bottle.webp" alt="ドーベル 50 クリスタリーノ" width="600" height="598">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-agave.webp" alt="アガベの葉に囲まれたボトル" width="480" height="360">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-cocktail.webp" alt="屋外のテーブルに置かれたボトルとカクテル" width="480" height="360">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-night.webp" alt="薄暗い室内に置かれたボトル" width="480" height="360">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-chair.webp" alt="木製の椅子に置かれたボトルとグラス" width="480" height="360">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-mill.webp" alt="アガベを挽く石臼とボトル" width="480" height="360">
+              </div>
+            </div>
+            <div class="products__thumbs">
+              <button class="products__thumb js-product-thumb" type="button" aria-label="1枚目の画像を表示">
+                <img src="./img/dobel_thumb-bottle.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="2枚目の画像を表示">
+                <img src="./img/dobel_thumb-agave.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="3枚目の画像を表示">
+                <img src="./img/dobel_thumb-cocktail.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="4枚目の画像を表示">
+                <img src="./img/dobel_thumb-night.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="5枚目の画像を表示">
+                <img src="./img/dobel_thumb-chair.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="6枚目の画像を表示">
+                <img src="./img/dobel_thumb-mill.webp" alt="" width="112" height="112">
+              </button>
+            </div>
+            <div class="products__pagination js-product-pagination"></div>
+          </div>
+          <div class="products__body">
+            <h3 class="products__name">ドーベル 50 クリスタリーノ</h3>
+            <p class="products__text">東欧産オークとアメリカンオークで3年以上熟成した、エクストラアネホのクリスタリーノ。澄んだ見た目に、長期熟成による奥深さとシルクのような口当たりを備えています。ローストアガベやカラメル、果実、ほのかなバニラが調和する、繊細で豊かな味わいです。</p>
+          </div>
+        </li>
+        <li class="products__item fade-up js-fade-up">
+          <div class="products__media js-product-slider">
+            <div class="products__slider swiper js-product-main">
+              <div class="swiper-wrapper">
+                <img class="products__img swiper-slide" src="./img/dobel_bottle.webp" alt="ドーベル 50 エクストラアネホ 1972" width="600" height="598">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-agave.webp" alt="アガベの葉に囲まれたボトル" width="480" height="360">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-cocktail.webp" alt="屋外のテーブルに置かれたボトルとカクテル" width="480" height="360">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-night.webp" alt="薄暗い室内に置かれたボトル" width="480" height="360">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-chair.webp" alt="木製の椅子に置かれたボトルとグラス" width="480" height="360">
+                <img class="products__img swiper-slide" src="./img/dobel_gallery-mill.webp" alt="アガベを挽く石臼とボトル" width="480" height="360">
+              </div>
+            </div>
+            <div class="products__thumbs">
+              <button class="products__thumb js-product-thumb" type="button" aria-label="1枚目の画像を表示">
+                <img src="./img/dobel_thumb-bottle.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="2枚目の画像を表示">
+                <img src="./img/dobel_thumb-agave.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="3枚目の画像を表示">
+                <img src="./img/dobel_thumb-cocktail.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="4枚目の画像を表示">
+                <img src="./img/dobel_thumb-night.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="5枚目の画像を表示">
+                <img src="./img/dobel_thumb-chair.webp" alt="" width="112" height="112">
+              </button>
+              <button class="products__thumb js-product-thumb" type="button" aria-label="6枚目の画像を表示">
+                <img src="./img/dobel_thumb-mill.webp" alt="" width="112" height="112">
+              </button>
+            </div>
+            <div class="products__pagination js-product-pagination"></div>
+          </div>
+          <div class="products__body">
+            <h3 class="products__name">ドーベル 50 エクストラアネホ 1972</h3>
+            <p class="products__text">最低8年間熟成した原酒を用いた、希少なエクストラアネホ。トーストしたアメリカンオーク樽、内側を焦がしたアメリカンオークの新樽、ブッシュミルズのシングルモルト・アイリッシュウイスキー樽で熟成したテキーラをブレンドしています。蜂蜜を思わせる甘みとドライフルーツ、スパイスが重なる、なめらかで複雑な味わいです。</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <div class="brand-gallery">
+      <div class="brand-gallery__row brand-gallery__row--sp-top swiper js-marquee" data-media="(max-width: 767.98px)">
+        <div class="brand-gallery__list swiper-wrapper">
+          <img class="brand-gallery__img swiper-slide" src="./img/dobel_gallery-bottle.webp" alt="ドーベルのボトル" width="480" height="360" loading="lazy">
+          <img class="brand-gallery__img swiper-slide" src="./img/dobel_gallery-agave.webp" alt="アガベの葉に囲まれたボトル" width="480" height="360" loading="lazy">
+          <img class="brand-gallery__img swiper-slide" src="./img/dobel_gallery-cocktail.webp" alt="屋外のテーブルに置かれたボトルとカクテル" width="480" height="360" loading="lazy">
+        </div>
+      </div>
+      <div class="brand-gallery__row brand-gallery__row--sp-bottom brand-gallery__row--dobel swiper js-marquee" data-media="(max-width: 767.98px)" data-reverse>
+        <div class="brand-gallery__list swiper-wrapper">
+          <img class="brand-gallery__img swiper-slide" src="./img/dobel_gallery-cocktail.webp" alt="屋外のテーブルに置かれたボトルとカクテル" width="480" height="360" loading="lazy">
+          <img class="brand-gallery__img swiper-slide" src="./img/dobel_gallery-night.webp" alt="薄暗い室内に置かれたボトル" width="480" height="360" loading="lazy">
+          <img class="brand-gallery__img swiper-slide" src="./img/dobel_gallery-chair.webp" alt="木製の椅子に置かれたボトルとグラス" width="480" height="360" loading="lazy">
+          <img class="brand-gallery__img swiper-slide" src="./img/dobel_gallery-mill.webp" alt="アガベを挽く石臼とボトル" width="480" height="360" loading="lazy">
+        </div>
+      </div>
+      <div class="brand-gallery__row brand-gallery__row--pc swiper js-marquee" data-media="(min-width: 768px)">
+        <div class="brand-gallery__list swiper-wrapper">
+          <img class="brand-gallery__img swiper-slide" src="./img/dobel_gallery-bottle.webp" alt="ドーベルのボトル" width="480" height="360" loading="lazy">
+          <img class="brand-gallery__img swiper-slide" src="./img/dobel_gallery-agave.webp" alt="アガベの葉に囲まれたボトル" width="480" height="360" loading="lazy">
+          <img class="brand-gallery__img swiper-slide" src="./img/dobel_gallery-cocktail.webp" alt="屋外のテーブルに置かれたボトルとカクテル" width="480" height="360" loading="lazy">
+          <img class="brand-gallery__img swiper-slide" src="./img/dobel_gallery-night.webp" alt="薄暗い室内に置かれたボトル" width="480" height="360" loading="lazy">
+          <img class="brand-gallery__img swiper-slide" src="./img/dobel_gallery-chair.webp" alt="木製の椅子に置かれたボトルとグラス" width="480" height="360" loading="lazy">
+          <img class="brand-gallery__img swiper-slide" src="./img/dobel_gallery-mill.webp" alt="アガベを挽く石臼とボトル" width="480" height="360" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <a class="footer__logo" href="./">
+      <img src="./img/logo.svg" alt="PROXIMO" width="200" height="38">
+    </a>
+    <div class="footer__body">
+      <nav class="footer__nav" aria-label="フッターメニュー">
+        <a class="footer__link" href="./about.html">ABOUT US</a>
+        <a class="footer__link" href="./#brands">OUR BRANDS</a>
+        <a class="footer__link footer__link--global" href="https://proximospirits.com/" target="_blank" rel="noopener noreferrer">
+          GLOBAL SITE
+          <img class="footer__link-icon" src="./img/icon_global.svg" alt="" width="24" height="24">
+        </a>
+        <a class="footer__sns" href="#">
+          <img src="./img/icon_instagram.svg" alt="Instagram" width="20" height="20">
+        </a>
+        <a class="footer__contact" href="#">CONTACT</a>
+      </nav>
+      <div class="footer__sub">
+        <a class="footer__policy" href="#">Privacy Policy</a>
+        <small class="footer__copy">© 2026<span class="footer__copy-name">Proximo Spirits Japan.</span></small>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/jquery.min.js"></script>
+  <script src="./js/swiper-bundle.min.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/gsap.js"></script>
+</body>
+
+</html>

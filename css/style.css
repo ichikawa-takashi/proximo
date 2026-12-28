@@ -302,7 +302,7 @@ select::-ms-expand {
 
 .header__sns {
   width: 3.203125rem;
-  padding: 0.15625rem 0.75rem 0.15625rem 0.828125rem;
+  padding: 0.15625rem 0.6875rem 0.15625rem 0.890625rem;
   transition: opacity 0.3s;
 }
 .header__sns:hover {
@@ -317,7 +317,7 @@ select::-ms-expand {
   font-weight: 400;
   color: #ffffff;
   background-color: #ce834e;
-  padding: 0.359375rem 1.234375rem 0.265625rem 1.3125rem;
+  padding: 0.390625rem 1.046875rem 0.234375rem 1.5rem;
   margin-left: 0.90625rem;
   transition: opacity 0.3s;
 }
@@ -1045,6 +1045,375 @@ ABOUT USページ：会社情報
 }
 
 /*--------------------------------
+ブランドページ（DOBEL・RDLF共通）：メインビジュアル
+--------------------------------*/
+.brand-hero {
+  background: 0 0/auto no-repeat;
+  color: #ffffff;
+  text-align: center;
+  padding: 5.5625rem 1rem 2.5rem;
+  min-height: 43.6875rem;
+}
+@media screen and (min-width: 768px) {
+  .brand-hero {
+    padding: 12.78125rem 1.5rem 5rem;
+    min-height: 0;
+  }
+}
+
+.brand-hero--dobel {
+  background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.3) 100%), url("../img/dobel_hero.webp");
+  background-position: 0 0, 57.5% 39.6%;
+  background-size: auto, auto 60.8375rem;
+}
+@media screen and (min-width: 768px) {
+  .brand-hero--dobel {
+    background-position: 0 0, 49.8% 39.7%;
+    background-size: auto, 113.4027777778% auto;
+  }
+}
+
+.brand-hero--rdlf {
+  background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.3) 100%), url("../img/rdlf_hero.webp");
+  background-position: 0 0, 49.8% 0;
+  background-size: auto, auto 43.75rem;
+}
+@media screen and (min-width: 768px) {
+  .brand-hero--rdlf {
+    background-position: 0 0, 50% 100%;
+    background-size: auto, cover;
+  }
+}
+
+.brand-hero__title {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 2rem;
+  line-height: 1.15625;
+  letter-spacing: 0.1em;
+  font-weight: 400;
+  text-indent: 0.1em;
+}
+@media screen and (min-width: 768px) {
+  .brand-hero__title {
+    font-size: 2.5rem;
+    line-height: 1.15;
+  }
+}
+
+.brand-hero__lead {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  font-weight: 700;
+  margin-top: 1.90625rem;
+}
+.brand-hero--rdlf .brand-hero__lead {
+  margin-top: 1.40625rem;
+}
+@media screen and (min-width: 768px) {
+  .brand-hero__lead {
+    font-size: 1.5rem;
+    line-height: 1.7916666667;
+    font-weight: 500;
+    margin-top: 2.96875rem;
+  }
+  .brand-hero--rdlf .brand-hero__lead {
+    margin-top: 2.96875rem;
+  }
+}
+
+.brand-hero__text {
+  font-size: 0.875rem;
+  line-height: 2;
+  font-weight: 700;
+  text-align: left;
+  text-spacing-trim: space-all;
+  line-break: strict;
+  margin-top: 1.46875rem;
+}
+.brand-hero--rdlf .brand-hero__text {
+  margin-top: 0.96875rem;
+}
+@media screen and (min-width: 768px) {
+  .brand-hero__text {
+    font-size: 1.5rem;
+    line-height: 1.7916666667;
+    font-weight: 500;
+    max-width: 63.625rem;
+    margin-top: 1.4375rem;
+    margin-right: auto;
+    margin-left: auto;
+  }
+  .brand-hero--rdlf .brand-hero__text {
+    max-width: 73.875rem;
+    margin-top: 1.4375rem;
+  }
+}
+
+.brand-hero__links {
+  display: grid;
+  justify-content: center;
+  row-gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+.brand-hero--rdlf .brand-hero__links {
+  margin-top: 1rem;
+}
+@media screen and (min-width: 768px) {
+  .brand-hero__links {
+    display: flex;
+    column-gap: 2.5rem;
+    margin-top: 2.5625rem;
+  }
+  .brand-hero--rdlf .brand-hero__links {
+    margin-top: 2.5625rem;
+  }
+}
+
+.brand-hero__link {
+  width: 15rem;
+  background-color: #ce834e;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: 1.125rem;
+  padding: 0.71875rem 0.5rem;
+  transition: opacity 0.3s;
+}
+.brand-hero__link:hover {
+  opacity: 0.7;
+}
+
+.brand-hero__link--product {
+  column-gap: 1.09375rem;
+  padding-right: 0.5625rem;
+}
+
+.brand-hero__link-text {
+  font-size: 0.75rem;
+  line-height: 1.4166666667;
+  font-weight: 400;
+}
+
+.brand-hero__link-icon {
+  width: 0.9375rem;
+}
+
+/*--------------------------------
+ブランドページ：PRODUCTS
+--------------------------------*/
+.products {
+  background-color: #f4f2ec;
+  padding: 2.8125rem 1rem 2.53125rem;
+}
+@media screen and (min-width: 768px) {
+  .products {
+    padding: 8rem 1.5rem 6.75rem;
+  }
+}
+
+.products__title {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 2rem;
+  line-height: 1.15625;
+  letter-spacing: 0.1em;
+  font-weight: 400;
+  color: #ce834e;
+  text-align: center;
+  text-indent: 0.1em;
+}
+@media screen and (min-width: 768px) {
+  .products__title {
+    font-size: 3rem;
+    line-height: 1.1458333333;
+  }
+}
+
+.products__list {
+  display: grid;
+  justify-content: center;
+  row-gap: 2.53125rem;
+  margin-top: 1.375rem;
+}
+@media screen and (min-width: 768px) {
+  .products__list {
+    row-gap: 2.75rem;
+    margin-top: 4.0625rem;
+  }
+}
+
+.products__item {
+  width: 18.75rem;
+}
+@media screen and (min-width: 768px) {
+  .products__item {
+    width: 55rem;
+    display: grid;
+    grid-template-columns: 18.75rem 1fr;
+    column-gap: 2rem;
+    align-items: start;
+  }
+}
+
+.products__media {
+  min-width: 0;
+}
+
+.products__img {
+  aspect-ratio: 300/299;
+  height: auto;
+  object-fit: cover;
+}
+
+.products__thumbs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 3.5rem;
+  column-gap: 0.3125rem;
+  margin-top: 1rem;
+}
+
+.products__thumb {
+  flex: 0 1 3.5rem;
+  padding: 0;
+  transition: opacity 0.3s;
+}
+.products__thumb:hover {
+  opacity: 0.7;
+}
+
+.products__pagination {
+  display: flex;
+  justify-content: center;
+  min-height: 1.875rem;
+  margin-top: 0.25rem;
+}
+
+.products__dot {
+  padding: 0.75rem;
+  cursor: pointer;
+}
+.products__dot::before {
+  content: "";
+  display: block;
+  border: 0.1875rem solid #000000;
+  border-radius: 50%;
+}
+
+.products__dot--active::before {
+  border-width: 0.0625rem;
+  padding: 0.125rem;
+}
+
+.products__body {
+  margin-top: 0.25rem;
+}
+@media screen and (min-width: 768px) {
+  .products__body {
+    margin-top: -0.03125rem;
+  }
+}
+
+.products__name {
+  font-family: Arial, "Noto Sans JP", sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: #ce834e;
+}
+@media screen and (min-width: 768px) {
+  .products__name {
+    font-size: 1.5rem;
+    line-height: 1.5;
+  }
+}
+
+.products__text {
+  font-size: 0.875rem;
+  line-height: 1.7857142857;
+  font-weight: 400;
+  line-break: strict;
+  margin-top: 0.96875rem;
+}
+@media screen and (min-width: 768px) {
+  .products__text {
+    margin-top: 0.5rem;
+  }
+}
+
+/*--------------------------------
+ブランドページ：ギャラリー
+--------------------------------*/
+.brand-gallery {
+  background-color: #fafafa;
+  padding: 2.5rem 0;
+  overflow: hidden;
+}
+@media screen and (min-width: 768px) {
+  .brand-gallery {
+    background-color: #ffffff;
+    padding: 5rem 0;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .brand-gallery__row--sp-top {
+    display: none;
+  }
+}
+
+.brand-gallery__row--sp-bottom {
+  margin-top: 0.5rem;
+}
+@media screen and (min-width: 768px) {
+  .brand-gallery__row--sp-bottom {
+    display: none;
+  }
+}
+
+.brand-gallery__row--pc {
+  display: none;
+}
+@media screen and (min-width: 768px) {
+  .brand-gallery__row--pc {
+    display: block;
+    margin-left: -3.75rem;
+  }
+}
+
+.brand-gallery__row--dobel {
+  margin-left: -6.75rem;
+}
+
+.brand-gallery__row--rdlf {
+  margin-left: -0.0625rem;
+}
+
+.brand-gallery__list {
+  display: flex;
+  transition-timing-function: linear;
+}
+
+.brand-gallery__img {
+  flex: 1 0 7.5rem;
+  width: 7.5rem;
+  height: auto;
+  max-width: none;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  margin-right: 0.5rem;
+}
+@media screen and (min-width: 768px) {
+  .brand-gallery__img {
+    flex-basis: 15rem;
+    width: 15rem;
+    margin-right: 1.5rem;
+  }
+}
+
+/*--------------------------------
 フッター
 --------------------------------*/
 .footer {
@@ -1102,7 +1471,7 @@ ABOUT USページ：会社情報
   letter-spacing: 0.1em;
   font-weight: 400;
   color: #ffffff;
-  padding: 0.625rem 0.6875rem 0.75rem 0.78125rem;
+  padding: 0.65625rem 0.6875rem 0.71875rem 0.78125rem;
   transition: opacity 0.3s;
 }
 .footer__link:hover {
@@ -1128,7 +1497,7 @@ ABOUT USページ：会社情報
 
 .footer__sns {
   width: 2.75rem;
-  padding: 0.5625rem 0.75rem 1.0625rem;
+  padding: 0.5625rem 0.6875rem 1.0625rem 0.8125rem;
   transition: opacity 0.3s;
 }
 .footer__sns:hover {
@@ -1149,7 +1518,8 @@ ABOUT USページ：会社情報
   font-weight: 400;
   color: #ffffff;
   background-color: #ce834e;
-  padding: 0.1875rem 1.09375rem 0.1875rem 1.15625rem;
+  padding: 0.21875rem 0.984375rem 0.15625rem 1.265625rem;
+  margin-left: 0.0625rem;
   transition: opacity 0.3s;
 }
 .footer__contact:hover {
