@@ -180,4 +180,21 @@ jQuery(function ($) { // この中であればWordpressでも「$」が使用可
         mqRow.addEventListener("change", toggleMarquee);
         mqReduce.addEventListener("change", toggleMarquee);
     });
+
+    // フェードアップ：画面に入ったら1回だけ下から浮き上がらせる
+    const fadeUps = document.querySelectorAll(".js-fade-up");
+    if (window.IntersectionObserver && !mqReduce.matches) {
+        const fadeObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("fade-up--show");
+                fadeObserver.unobserve(entry.target);
+            });
+        }, { rootMargin: "0px 0px -10% 0px" });
+
+        fadeUps.forEach(function (el) {
+            el.classList.add("fade-up");
+            fadeObserver.observe(el);
+        });
+    }
 });

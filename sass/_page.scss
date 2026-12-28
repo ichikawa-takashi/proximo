@@ -2,6 +2,28 @@
   overflow: hidden;
 }
 
+// フェードアップ：画面に入ったら下から浮き上がる（クラスはscript.jsで付与）
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(rem(60));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  opacity: 0;
+}
+
+.fade-up--show {
+  opacity: 1;
+  animation: fade-up 2s cubic-bezier(0.19, 1, 0.22, 1) backwards;
+}
+
 // ボタンのホバー：線が左から丸に向かって伸びる
 @keyframes line-extend {
   from {

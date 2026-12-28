@@ -217,6 +217,25 @@ select::-ms-expand {
   overflow: hidden;
 }
 
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(3.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  opacity: 0;
+}
+
+.fade-up--show {
+  opacity: 1;
+  animation: fade-up 2s cubic-bezier(0.19, 1, 0.22, 1) backwards;
+}
+
 @keyframes line-extend {
   from {
     transform: scaleX(0);
