@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+
+# 公開リポジトリのため、サイト表示に不要な元素材は含めない
+/design/
+/img/original/
+/video/*
+!/video/fv_pc.mp4
+!/video/fv_sp.mp4
