@@ -138,11 +138,56 @@ jQuery(function ($) { // この中であればWordpressでも「$」が使用可
             },
         });
 
-        slider.querySelectorAll(".js-product-thumb").forEach(function (thumb, index) {
+        // サムネイル：5枚まで表示し、6枚目以降は横にスライドする
+        const THUMBS_VISIBLE = 5;
+        const thumbsEl = slider.querySelector(".js-product-thumbs");
+        const thumbs = Array.from(thumbsEl.querySelectorAll(".js-product-thumb"));
+        const thumbsSwiper = new Swiper(thumbsEl, {
+            slidesPerView: "auto",
+            centerInsufficientSlides: true,
+            a11y: { enabled: false }, // buttonの役割・ラベルを上書きさせない
+        });
+
+        // 続きがある側の端をぼかす
+        const updateEdge = function () {
+            const hasMore = thumbs.length > THUMBS_VISIBLE;
+            thumbsEl.classList.toggle("is-prev", hasMore && !thumbsSwiper.isBeginning);
+            thumbsEl.classList.toggle("is-next", hasMore && !thumbsSwiper.isEnd);
+        };
+
+        // 指定のサムネイルが端にある時は、その隣まで見えるように列を送る
+        const revealThumb = function (index) {
+            const first = thumbsSwiper.activeIndex;
+            if (index <= first) {
+                thumbsSwiper.slideTo(Math.max(index - 1, 0));
+            } else if (index >= first + THUMBS_VISIBLE - 1) {
+                thumbsSwiper.slideTo(Math.min(index + 2, thumbs.length) - THUMBS_VISIBLE);
+            }
+        };
+
+        const updateThumbs = function () {
+            thumbs.forEach(function (thumb, index) {
+                const isActive = index === productSwiper.activeIndex;
+                thumb.classList.toggle("is-active", isActive);
+                thumb.setAttribute("aria-current", isActive ? "true" : "false");
+            });
+            revealThumb(productSwiper.activeIndex);
+        };
+
+        thumbs.forEach(function (thumb, index) {
             thumb.addEventListener("click", function () {
                 productSwiper.slideTo(index);
             });
+            // キーボード操作で、隠れているサムネイルに移動した時も見えるようにする
+            thumb.addEventListener("focus", function () {
+                if (thumb.matches(":focus-visible")) revealThumb(index);
+            });
         });
+
+        productSwiper.on("slideChange", updateThumbs);
+        thumbsSwiper.on("slideChange reachBeginning reachEnd fromEdge resize", updateEdge);
+        updateThumbs();
+        updateEdge();
     });
 
     // フッター上の画像群：マーキー（data-reverseがある行は逆方向に流れる）

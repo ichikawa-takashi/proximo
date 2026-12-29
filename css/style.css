@@ -1266,21 +1266,38 @@ ABOUT USページ：会社情報
 }
 
 .products__thumbs {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 3.5rem;
-  column-gap: 0.3125rem;
   margin-top: 1rem;
+}
+.products__thumbs.is-next {
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.2), #000000 2.5rem);
+}
+.products__thumbs.is-prev {
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.2), #000000 2.5rem);
+}
+.products__thumbs.is-prev.is-next {
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.2), #000000 2.5rem, #000000 calc(100% - 2.5rem), rgba(0, 0, 0, 0.2));
 }
 
 .products__thumb {
-  flex: 0 1 3.5rem;
+  width: 3.5rem;
+  height: auto;
   padding: 0;
+  margin-right: 0.3125rem;
   transition: opacity 0.3s;
+}
+.products__thumb:last-child {
+  margin-right: 0;
 }
 .products__thumb:hover {
   opacity: 0.7;
+}
+.products__thumb.is-active {
+  outline: 0.125rem solid #ce834e;
+  outline-offset: -0.125rem;
+}
+.products__thumb:focus-visible {
+  outline: 0.125rem solid #383838;
+  outline-offset: -0.125rem;
 }
 
 .products__pagination {

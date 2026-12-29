@@ -949,22 +949,47 @@ ABOUT USページ：会社情報
   object-fit: cover;
 }
 
+// 一度に見えるのは5枚まで。6枚目以降は横にスライドして表示する
 .products__thumbs {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: rem(56); // 枚数が多くサムネイルが縮んでも、下の要素の位置を揃える
-  column-gap: rem(5);
   margin-top: rem(16);
+
+  // 続きがある側の端をぼかす（is-prev・is-nextはscript.jsで付与）
+  &.is-next {
+    mask-image: linear-gradient(to left, rgba(#000000, 0.2), #000000 rem(40));
+  }
+
+  &.is-prev {
+    mask-image: linear-gradient(to right, rgba(#000000, 0.2), #000000 rem(40));
+  }
+
+  &.is-prev.is-next {
+    mask-image: linear-gradient(to right, rgba(#000000, 0.2), #000000 rem(40), #000000 calc(100% - #{rem(40)}), rgba(#000000, 0.2));
+  }
 }
 
 .products__thumb {
-  flex: 0 1 rem(56); // メイン画像の幅に収まらない枚数の時は、均等に縮める
+  width: rem(56);
+  height: auto;
   padding: 0;
+  margin-right: rem(5);
   transition: opacity 0.3s;
+
+  &:last-child {
+    margin-right: 0;
+  }
 
   &:hover {
     opacity: 0.7;
+  }
+
+  &.is-active {
+    outline: rem(2) solid $orange;
+    outline-offset: rem(-2);
+  }
+
+  &:focus-visible {
+    outline: rem(2) solid $black;
+    outline-offset: rem(-2);
   }
 }
 
