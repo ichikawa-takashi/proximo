@@ -86,6 +86,20 @@ jQuery(function ($) { // この中であればWordpressでも「$」が使用可
         $("body").removeClass("is-fixed");
     }
 
+    // ドロワー内のアコーディオン（開閉の見た目はaria-expandedに合わせてCSSで切り替え）
+    $(".js-accordion").on("click", function () {
+        const isOpen = $(this).attr("aria-expanded") === "true";
+        $(this).attr("aria-expanded", String(!isOpen));
+    });
+
+    // メガメニュー：Escキーで閉じる。一度離れたら、また開けるようにする
+    $(document).on("keydown", function (e) {
+        if (e.key === "Escape") $(".js-mega").addClass("is-closed");
+    });
+    $(".js-mega").on("mouseleave focusout", function (e) {
+        if (!this.contains(e.relatedTarget)) $(this).removeClass("is-closed");
+    });
+
     // modal
     $(".js-modal-open").each(function () {
         $(this).on("click", function (e) {

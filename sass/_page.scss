@@ -60,6 +60,7 @@
 
   @include mq("md") {
     width: rem(200);
+    padding-bottom: rem(18); // メガメニューとの間隔
   }
 }
 
@@ -73,6 +74,7 @@
   @include mq("md") {
     display: flex;
     align-items: flex-start;
+    align-self: stretch; // メガメニューまで、隙間なくホバーできるようにする
   }
 }
 
@@ -85,6 +87,105 @@
 
   &:hover {
     opacity: 0.7;
+  }
+}
+
+// メガメニュー（PC）：ホバー・キーボード操作で開く
+.header__mega {
+  align-self: stretch;
+  display: flex;
+  align-items: flex-start;
+  // 開いている間、メニュー名の下にオレンジの線を出す
+  background: linear-gradient($orange, $orange) 50% 100% / 0 rem(3) no-repeat;
+  transition: background-size 0.3s;
+
+  &:hover {
+    background-size: 100% rem(3);
+  }
+}
+
+// ページの上に重ねて画面幅いっぱいに出すため、absoluteを使用（基準は.header）
+.header__mega-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  max-height: calc(100vh - #{rem(130)}); // ブランドが増えて画面に収まらない時は、中をスクロールする
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: $white;
+  box-shadow: 0 rem(8) rem(24) rgba(#000000, 0.15);
+  padding: rem(32) rem(24) rem(48);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+
+  .header__mega:hover & {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .header__mega:has(:focus-visible) & {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  // Escキーで閉じた時（script.jsで付与）
+  .header__mega.is-closed & {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+// 列数（--columns）は件数に合わせてfunctions.phpで決める。件数が少ない時は中央に寄る
+.header__mega-list {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), rem(280));
+  justify-content: center;
+  column-gap: rem(32);
+}
+
+.header__mega-item {
+  display: grid;
+  border-bottom: 1px solid rgba($orange, 0.4);
+}
+
+.header__mega-link {
+  color: $black;
+  display: grid;
+  grid-template-columns: rem(64) 1fr rem(8);
+  align-items: center;
+  column-gap: rem(16);
+  padding: rem(12) rem(8) rem(12) 0;
+  transition: color 0.3s;
+
+  &:hover {
+    color: $orange;
+  }
+}
+
+.header__mega-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+// 長い名前は折り返す
+.header__mega-name {
+  font-family: $en;
+  @include font(16, 24, 100, $regular);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.header__mega-arrow {
+  width: rem(8);
+  color: $orange;
+  transition: transform 0.3s;
+
+  .header__mega-link:hover & {
+    transform: translateX(rem(4));
   }
 }
 
@@ -172,6 +273,54 @@
   @include font(20, 23, 100, $regular);
   color: $white;
   padding: rem(12);
+}
+
+// ブランド一覧のアコーディオン
+.drawer__accordion {
+  display: grid;
+  justify-items: center;
+}
+
+.drawer__toggle {
+  display: flex;
+  align-items: center;
+  column-gap: rem(10);
+}
+
+.drawer__toggle-icon {
+  width: rem(14);
+  transition: transform 0.3s;
+
+  [aria-expanded="true"] > & {
+    transform: rotate(180deg);
+  }
+}
+
+// 中身の高さに合わせて、なめらかに開閉する
+.drawer__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s, visibility 0.3s;
+
+  [aria-expanded="true"] + & {
+    grid-template-rows: 1fr;
+    visibility: inherit; // ドロワーが閉じている時は、一緒に隠れるように
+  }
+}
+
+.drawer__sublist {
+  min-height: 0;
+  overflow: hidden;
+  text-align: center;
+}
+
+.drawer__sublink {
+  font-family: $en;
+  @include font(16, 18, 100, $regular);
+  color: $white;
+  display: block;
+  padding: rem(11) rem(12);
 }
 
 .drawer__sns {
@@ -320,8 +469,13 @@ ABOUT US
   }
 }
 
+// 画像は傾けずに登録し、傾きはここでつける。どの比率の画像でも同じ枠に収める
 .about__card {
   grid-area: 1 / 1;
+  width: per(477, 441);
+  height: auto;
+  aspect-ratio: 441 / 394;
+  object-fit: cover;
 }
 
 // 重なりアニメーションの準備ができるまで隠しておく（is-readyはgsap.jsで付与）
@@ -330,18 +484,21 @@ ABOUT US
 }
 
 .about__card--01 {
-  width: per(477, 441);
   margin-top: per(477, 19);
+  margin-bottom: per(477, 18); // 傾けた画像がはみ出す分の高さ
   margin-left: per(477, 10.5);
 }
 
 .about__card--02 {
-  width: per(477, 474);
-  margin-left: per(477, 3);
+  margin-top: per(477, 18.5);
+  margin-left: per(477, 19.5);
+  transform: rotate(-5deg);
 }
 
 .about__card--03 {
-  width: per(477, 474);
+  margin-top: per(477, 18.5);
+  margin-left: per(477, 16.5);
+  transform: rotate(5deg);
 }
 
 /*--------------------------------
@@ -378,8 +535,12 @@ OUR BRANDS
 }
 
 .brands__list {
+  // PCは6列のグリッドにして、カード1枚で2列分使う（3枚で1行。2枚・1枚の行は開始位置をずらして中央に揃える）
   @include mq("md") {
+    display: grid;
+    grid-template-columns: repeat(6, rem(188));
     justify-content: center;
+    gap: rem(48) rem(24);
   }
 }
 
@@ -391,7 +552,26 @@ OUR BRANDS
   }
 
   @include mq("md") {
-    width: rem(400);
+    width: auto;
+    grid-column: span 2;
+
+    & + & {
+      margin-left: 0;
+    }
+  }
+}
+
+// 2枚だけの行の先頭（1行ごとの枚数はfunctions.phpのproximo_brand_rowsで決める）
+.brands__item--row2 {
+  @include mq("md") {
+    grid-column: 2 / span 2;
+  }
+}
+
+// 1枚だけの行（ブランドが1件の時）
+.brands__item--row1 {
+  @include mq("md") {
+    grid-column: 3 / span 2;
   }
 }
 
@@ -597,13 +777,15 @@ GLOBAL SITE
 /*--------------------------------
 ABOUT USページ：メインビジュアル
 --------------------------------*/
+// 背景画像は、管理画面で設定したものがCSS変数（--bg-sp・--bg-pc）で渡される
 .about-hero {
-  background: lg(rgba(#000000, 0.3), rgba(#000000, 0.3)), url("../img/about_hero.webp") 50% 0 / auto rem(648) no-repeat;
+  background: lg(rgba(#000000, 0.3), rgba(#000000, 0.3)), var(--bg-sp, url("../img/about_hero.webp")) 50% 0 / auto max(100%, rem(648)) no-repeat;
   color: $white;
   text-align: center;
   padding: rem(89) rem(16) rem(57);
 
   @include mq("md") {
+    background-image: lg(rgba(#000000, 0.3), rgba(#000000, 0.3)), var(--bg-pc, url("../img/about_hero.webp"));
     background-position: 0 0, 0 66.4%;
     background-size: auto, cover;
     padding: rem(213) rem(24) rem(121);
@@ -647,11 +829,12 @@ ABOUT USページ：メインビジュアル
 ABOUT USページ：メッセージ
 --------------------------------*/
 .message {
-  background: lg(rgba(#000000, 0.6), rgba(#000000, 0.6)), url("../img/about_message.webp") 50% 60% / auto 200% no-repeat;
+  background: lg(rgba(#000000, 0.6), rgba(#000000, 0.6)), var(--bg-sp, url("../img/about_message.webp")) 50% 60% / auto 200% no-repeat;
   color: $white;
   padding: rem(76.5) rem(16) rem(80.5);
 
   @include mq("md") {
+    background-image: lg(rgba(#000000, 0.6), rgba(#000000, 0.6)), var(--bg-pc, url("../img/about_message.webp"));
     background-size: auto, cover;
     padding: rem(116) rem(24) rem(155);
   }
@@ -756,36 +939,45 @@ ABOUT USページ：会社情報
 /*--------------------------------
 ブランドページ（DOBEL・RDLF共通）：メインビジュアル
 --------------------------------*/
+// 背景画像は、管理画面で設定したものがCSS変数（--bg-sp・--bg-pc）で渡される
 .brand-hero {
-  background: 0 0 / auto no-repeat;
+  background-color: $black; // 背景画像が未設定でも文字が読めるように
+  background-image: lg(rgba(#000000, 0.3), rgba(#000000, 0.3)), var(--bg-sp, none);
+  background-position: 50% 50%;
+  background-size: cover;
+  background-repeat: no-repeat;
   color: $white;
   text-align: center;
   padding: rem(89) rem(16) rem(40);
   min-height: rem(699); // SPは文章量が違っても、両ページ同じ高さに揃える
 
   @include mq("md") {
+    background-image: lg(rgba(#000000, 0.3), rgba(#000000, 0.3)), var(--bg-pc, none);
     padding: rem(204.5) rem(24) rem(80);
     min-height: 0;
   }
 }
 
+// DOBEL・RDLFは、デザインに合わせて背景画像の位置・サイズを個別に調整
 .brand-hero--dobel {
-  background-image: lg(rgba(#000000, 0.3), rgba(#000000, 0.3)), url("../img/dobel_hero.webp");
+  background-image: lg(rgba(#000000, 0.3), rgba(#000000, 0.3)), var(--bg-sp, url("../img/dobel_hero.webp"));
   background-position: 0 0, 57.5% 39.6%;
-  background-size: auto, auto rem(973.4);
+  background-size: auto, auto max(100%, rem(973.4));
 
   @include mq("md") {
+    background-image: lg(rgba(#000000, 0.3), rgba(#000000, 0.3)), var(--bg-pc, url("../img/dobel_hero.webp"));
     background-position: 0 0, 49.8% 39.7%;
     background-size: auto, per(1440, 1633) auto;
   }
 }
 
 .brand-hero--rdlf {
-  background-image: lg(rgba(#000000, 0.3), rgba(#000000, 0.3)), url("../img/rdlf_hero.webp");
+  background-image: lg(rgba(#000000, 0.3), rgba(#000000, 0.3)), var(--bg-sp, url("../img/rdlf_hero.webp"));
   background-position: 0 0, 49.8% 0;
-  background-size: auto, auto rem(700);
+  background-size: auto, auto max(100%, rem(700));
 
   @include mq("md") {
+    background-image: lg(rgba(#000000, 0.3), rgba(#000000, 0.3)), var(--bg-pc, url("../img/rdlf_hero.webp"));
     background-position: 0 0, 50% 100%;
     background-size: auto, cover;
   }
@@ -997,6 +1189,13 @@ ABOUT USページ：会社情報
   }
 }
 
+.products__thumb-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
 // ドットは6px、周囲12pxまでをクリックできる範囲にする
 .products__pagination {
   display: flex;
@@ -1118,6 +1317,44 @@ ABOUT USページ：会社情報
     flex-basis: rem(240);
     width: rem(240);
     margin-right: rem(24);
+  }
+}
+
+/*--------------------------------
+専用テンプレートがないページ（index.php）
+--------------------------------*/
+.default {
+  padding-bottom: rem(60);
+
+  @include mq("md") {
+    padding-bottom: rem(120);
+  }
+}
+
+// ヘッダーの文字が白いため、背景に色をつける
+.default__title {
+  @include font(24, 36, null, $regular);
+  background: lg($gradient01, $gradient02, 180);
+  color: $white;
+  text-align: center;
+  padding: rem(89) rem(16) rem(40);
+
+  @include mq("md") {
+    @include font(40, 60);
+    padding: rem(160) rem(24) rem(80);
+  }
+}
+
+.default__content {
+  @include font(14, 28, null, $regular);
+  max-width: rem(832);
+  padding: rem(40) rem(16) 0;
+  margin-right: auto;
+  margin-left: auto;
+
+  @include mq("md") {
+    @include font(16, 32);
+    padding-top: rem(80);
   }
 }
 
