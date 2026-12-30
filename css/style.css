@@ -634,6 +634,11 @@ OUR BRANDS
   }
 }
 
+.brands__link {
+  color: inherit;
+  display: block;
+}
+
 .brands__name {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 1.5rem;
@@ -650,13 +655,12 @@ OUR BRANDS
   }
 }
 
-.brands__img-link {
-  display: block;
+.brands__img-wrap {
   margin-top: 1.3125rem;
   overflow: hidden;
 }
 @media screen and (min-width: 768px) {
-  .brands__img-link {
+  .brands__img-wrap {
     margin-top: 1.375rem;
   }
 }
@@ -664,7 +668,7 @@ OUR BRANDS
 .brands__img {
   transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
 }
-.brands__item:has(a:hover) .brands__img {
+.brands__link:hover .brands__img {
   transform: scale(1.05);
 }
 
@@ -694,7 +698,7 @@ OUR BRANDS
   margin-left: auto;
   transition: opacity 0.3s;
 }
-.brands__item:has(a:hover) .brands__more {
+.brands__link:hover .brands__more {
   opacity: 0.6;
 }
 @media screen and (min-width: 768px) {
@@ -719,7 +723,7 @@ OUR BRANDS
 .brands__more-line {
   transform-origin: left center;
 }
-.brands__item:has(a:hover) .brands__more-line {
+.brands__link:hover .brands__more-line {
   animation: line-extend 0.6s ease-out;
 }
 
