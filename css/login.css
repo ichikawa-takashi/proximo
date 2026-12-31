@@ -1,0 +1,467 @@
+@charset "UTF-8";
+/*--------------------------------
+ログイン画面専用（functions.phpのlogin_enqueue_scriptsで読み込む）
+・HTMLはWordPress本体が出力するため、クラス名は本体のものに合わせている（BEMにはできない）
+・サイト本体のstyle.scssは読み込まない（リセットやhtmlのfont-sizeでログイン画面が崩れるため）
+・.interim-login は、作業中にログインが切れた時に管理画面の上に出る再ログイン用の小窓
+--------------------------------*/
+@keyframes login-photo {
+  from {
+    opacity: 0;
+  }
+}
+/*--------------------------------
+全体（写真 + フォーム）
+--------------------------------*/
+body.login {
+  --wp-admin-theme-color: #9c5628;
+  --wp-admin-theme-color-darker-10: #9c5628;
+  --wp-admin-theme-color-darker-20: #9c5628;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: #ffffff;
+  color: #383838;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body.login::before {
+  content: "";
+  aspect-ratio: 375/150;
+  max-height: 30vh;
+  width: 100%;
+  background: #383838 url("../img/about_hero.webp") no-repeat 50% 48%/cover;
+  animation: login-photo 0.8s ease-out;
+}
+@media screen and (min-width: 960px) {
+  body.login {
+    grid-template-rows: 1fr auto;
+    grid-template-columns: minmax(0, 65fr) minmax(25rem, 35fr);
+  }
+  body.login::before {
+    position: sticky;
+    top: 0;
+    grid-row: 1/span 2;
+    aspect-ratio: auto;
+    height: 100vh;
+    max-height: none;
+    background-position: 45% 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.login::before {
+    animation: none;
+  }
+}
+
+.login #login {
+  box-sizing: border-box;
+  align-self: center;
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 2rem;
+}
+@media screen and (min-width: 960px) {
+  .login #login {
+    grid-column: 2;
+    max-width: 33.75rem;
+    padding: 3rem 2.5rem 2rem;
+  }
+}
+
+/*--------------------------------
+ロゴ（ロゴの文字が白のため、黒い下地に載せる）
+--------------------------------*/
+.login .wp-login-logo a {
+  box-sizing: content-box;
+  width: 10.5rem;
+  height: auto;
+  aspect-ratio: 200/38;
+  margin: 0 auto;
+  padding: 1.375rem 1.5rem;
+  background: #000000 url("../img/logo.svg") no-repeat center/contain;
+  background-origin: content-box;
+  transition: opacity 0.3s;
+}
+.login .wp-login-logo a:hover {
+  opacity: 0.8;
+}
+.login .wp-login-logo a:focus-visible {
+  outline: 2px solid #9c5628;
+  outline-offset: 3px;
+}
+
+/*--------------------------------
+お知らせ・エラー
+--------------------------------*/
+.login .message,
+.login .notice,
+.login .success {
+  margin: 2rem 0 0;
+  padding: 0.75rem 1rem;
+  background-color: #f1f0ee;
+  border-left: 3px solid #ce834e;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+.login .notice-error {
+  background-color: #fcf0f0;
+  border-left-color: #cc1818;
+}
+
+.login .message p,
+.login .notice p,
+.login .success p,
+.login .login-error-list {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.6923076923;
+}
+
+.login .message a,
+.login .notice a {
+  color: #9c5628;
+}
+
+/*--------------------------------
+フォーム
+--------------------------------*/
+.login #login form {
+  margin: 2rem 0 0;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.login #login label {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.login #login .user-pass-wrap,
+.login #login .user-pass2-wrap,
+.login #login form p + p:not(.submit, .admin-email__details) {
+  margin-top: 1.25rem;
+}
+
+.login #login input[type=text],
+.login #login input[type=password],
+.login #login input[type=email] {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3rem;
+  margin: 0.375rem 0 0;
+  padding: 0.5rem 0.875rem;
+  background-color: #f1f0ee;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  box-shadow: none;
+  color: #383838;
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.login #login input[type=text]:focus,
+.login #login input[type=password]:focus,
+.login #login input[type=email]:focus {
+  background-color: #ffffff;
+  border-color: #9c5628;
+  box-shadow: 0 0 0 1px #9c5628;
+}
+
+.login #login .wp-pwd {
+  margin-top: 0.375rem;
+}
+
+.login #login .wp-pwd .password-input {
+  margin-top: 0;
+  padding-right: 3.25rem;
+}
+
+.login .button.wp-hide-pw {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  color: #383838;
+  transition: color 0.3s;
+}
+.login .button.wp-hide-pw:hover {
+  color: #9c5628;
+}
+
+.no-js.login .button.wp-hide-pw {
+  display: none;
+}
+
+.login #login form .forgetmenot {
+  float: none;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  min-height: 0;
+  margin-top: 1.25rem;
+}
+
+/*--------------------------------
+ボタン
+--------------------------------*/
+.login #login form p.submit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+}
+
+.login #login .button-primary {
+  float: none;
+  flex: 0 1 18.75rem;
+  min-height: 0;
+  margin: 0;
+  padding: 1.125rem 1.5rem;
+  background-color: #383838;
+  border: 1px solid #383838;
+  border-radius: 2px;
+  box-shadow: none;
+  color: #ffffff;
+  font-size: 0.9375rem;
+  line-height: 1.4666666667;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  text-align: center;
+  white-space: normal;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.login #login .button-primary:hover, .login #login .button-primary:focus {
+  background-color: #9c5628;
+  border-color: #9c5628;
+}
+.login #login .button-primary:focus-visible {
+  outline: 2px solid #9c5628;
+  outline-offset: 3px;
+}
+
+.login #login .wp-generate-pw,
+.login #login .admin-email__actions-primary .button:not(.button-primary) {
+  flex: 0 1 18.75rem;
+  min-height: 0;
+  margin: 0;
+  padding: 1.125rem 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid #383838;
+  border-radius: 2px;
+  box-shadow: none;
+  color: #383838;
+  font-size: 0.9375rem;
+  line-height: 1.4666666667;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  text-align: center;
+  white-space: normal;
+  transition: background-color 0.3s, color 0.3s;
+}
+.login #login .wp-generate-pw:hover, .login #login .wp-generate-pw:focus,
+.login #login .admin-email__actions-primary .button:not(.button-primary):hover,
+.login #login .admin-email__actions-primary .button:not(.button-primary):focus {
+  background-color: #383838;
+  color: #ffffff;
+}
+.login #login .wp-generate-pw:focus-visible,
+.login #login .admin-email__actions-primary .button:not(.button-primary):focus-visible {
+  outline: 2px solid #9c5628;
+  outline-offset: 3px;
+}
+
+/*--------------------------------
+パスワードの再設定
+--------------------------------*/
+.login #login #pass-strength-result {
+  box-sizing: border-box;
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5384615385;
+}
+
+.login #login .pw-weak {
+  margin: 0.75rem 0 0;
+}
+
+.login #login .indicator-hint,
+.login #login #reg_passmail {
+  margin-bottom: 0;
+  font-size: 0.8125rem;
+  line-height: 1.6923076923;
+}
+
+/*--------------------------------
+管理者メールアドレスの確認
+--------------------------------*/
+.login #login .admin-email__heading {
+  padding: 0 0 0.75rem;
+  border-bottom-color: #dddddd;
+  color: #383838;
+  font-size: 1.125rem;
+  line-height: 1.5555555556;
+  font-weight: 500;
+}
+
+.login #login .admin-email__details {
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.7142857143;
+  overflow-wrap: anywhere;
+}
+
+.login #login .admin-email__details a,
+.login #login .admin-email__actions-secondary a {
+  color: #9c5628;
+}
+
+.login #login .admin-email__actions-primary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  padding-top: 2rem;
+}
+
+.login #login .admin-email__actions-secondary {
+  padding-top: 1.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.5384615385;
+  text-align: center;
+}
+
+/*--------------------------------
+フォーム下のリンク
+--------------------------------*/
+.login #login #nav,
+.login #login #backtoblog,
+.login #login .privacy-policy-page-link {
+  margin: 1rem 0 0;
+  padding: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5384615385;
+  text-align: center;
+}
+
+.login #login #nav {
+  margin-top: 2rem;
+}
+
+.login #nav a,
+.login #backtoblog a,
+.login .privacy-policy-page-link a {
+  color: #383838;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-underline-position: auto;
+  transition: color 0.3s;
+}
+.login #nav a:hover, .login #nav a:focus,
+.login #backtoblog a:hover,
+.login #backtoblog a:focus,
+.login .privacy-policy-page-link a:hover,
+.login .privacy-policy-page-link a:focus {
+  color: #9c5628;
+}
+
+/*--------------------------------
+言語の切り替え
+--------------------------------*/
+.login .language-switcher {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem 1.5rem 2rem;
+}
+@media screen and (min-width: 960px) {
+  .login .language-switcher {
+    grid-column: 2;
+  }
+}
+
+.login #language-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.login #language-switcher label {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.login #language-switcher select {
+  max-width: 100%;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5384615385;
+}
+
+.login #language-switcher .button {
+  margin: 0;
+  border-color: #383838;
+  color: #383838;
+}
+
+/*--------------------------------
+再ログイン用の小窓（管理画面の上に重なるiframeの中）
+小窓の高さはbodyの高さから計算されるため、画面いっぱいの指定と写真を外す
+--------------------------------*/
+body.login.interim-login {
+  display: block;
+  min-height: 0;
+}
+body.login.interim-login::before {
+  content: none;
+}
+
+.login.interim-login #login {
+  max-width: 26.25rem;
+  margin: 0 auto;
+  padding: 0.25rem 1.5rem 1.5rem;
+}
+
+.login.interim-login .wp-login-logo a {
+  width: 8.25rem;
+  padding: 0.875rem 1.125rem;
+}
+
+.login.interim-login #login .message,
+.login.interim-login #login .notice {
+  margin: 1rem 0 0;
+}
+
+.login.interim-login #login form {
+  margin: 1rem 0 0;
+}
+
+.login.interim-login #login .user-pass-wrap,
+.login.interim-login #login form .forgetmenot {
+  margin-top: 0.875rem;
+}
+
+.login.interim-login #login form p.submit {
+  margin-top: 1.25rem;
+}
+
+.login.interim-login #login .button-primary {
+  padding: 0.8125rem 1.5rem;
+}
+
+/*# sourceMappingURL=login.css.map */

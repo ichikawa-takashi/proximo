@@ -1,0 +1,493 @@
+/*--------------------------------
+ログイン画面専用（functions.phpのlogin_enqueue_scriptsで読み込む）
+・HTMLはWordPress本体が出力するため、クラス名は本体のものに合わせている（BEMにはできない）
+・サイト本体のstyle.scssは読み込まない（リセットやhtmlのfont-sizeでログイン画面が崩れるため）
+・.interim-login は、作業中にログインが切れた時に管理画面の上に出る再ログイン用の小窓
+--------------------------------*/
+
+// style.scssと同じ値・同じ使い方
+$black: #383838;
+$white: #ffffff;
+$orange: #ce834e;
+$orange-dark: #9c5628; // 白背景の文字・枠線用（$orangeのままだと薄くて読みにくいため）
+$field: #f1f0ee;
+$medium: 500;
+$regular: 400;
+
+@function rem($pixel) {
+  @return calc($pixel / 16 * 1rem);
+}
+
+@mixin font($font-size: null, $line-height: null, $letter-spacing: null, $font-weight: null) {
+  @if $font-size {
+    font-size: calc($font-size / 16 * 1rem);
+  }
+
+  @if $line-height {
+    line-height: calc($line-height / $font-size);
+  }
+
+  @if $letter-spacing {
+    letter-spacing: calc($letter-spacing / 1000 * 1em);
+  }
+
+  @if $font-weight {
+    font-weight: $font-weight;
+  }
+}
+
+// 960px以上で、写真とフォームの左右2列にする
+@mixin mq($size: 960) {
+  @media screen and (min-width: #{$size}px) {
+    @content;
+  }
+}
+
+@keyframes login-photo {
+  from {
+    opacity: 0;
+  }
+}
+
+/*--------------------------------
+全体（写真 + フォーム）
+--------------------------------*/
+body.login {
+  // 本体のボタン・チェックボックス・フォーカス枠の色
+  --wp-admin-theme-color: #{$orange-dark};
+  --wp-admin-theme-color-darker-10: #{$orange-dark};
+  --wp-admin-theme-color-darker-20: #{$orange-dark};
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: $white;
+  color: $black;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  &::before {
+    content: "";
+    aspect-ratio: 375 / 150;
+    max-height: 30vh;
+    width: 100%;
+    background: $black url("../img/about_hero.webp") no-repeat 50% 48% / cover;
+    animation: login-photo 0.8s ease-out;
+  }
+
+  @include mq {
+    grid-template-rows: 1fr auto;
+    grid-template-columns: minmax(0, 65fr) minmax(rem(400), 35fr);
+
+    &::before {
+      position: sticky; // フォームが縦に長い時も、写真は画面いっぱいのまま残す
+      top: 0;
+      grid-row: 1 / span 2;
+      aspect-ratio: auto;
+      height: 100vh;
+      max-height: none;
+      background-position: 45% 50%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      animation: none;
+    }
+  }
+}
+
+.login #login {
+  box-sizing: border-box;
+  align-self: center;
+  width: 100%;
+  max-width: rem(480);
+  margin: 0 auto;
+  padding: rem(40) rem(24) rem(32);
+
+  @include mq {
+    grid-column: 2;
+    max-width: rem(540);
+    padding: rem(48) rem(40) rem(32);
+  }
+}
+
+/*--------------------------------
+ロゴ（ロゴの文字が白のため、黒い下地に載せる）
+--------------------------------*/
+.login .wp-login-logo a {
+  box-sizing: content-box;
+  width: rem(168);
+  height: auto;
+  aspect-ratio: 200 / 38;
+  margin: 0 auto;
+  padding: rem(22) rem(24);
+  background: #000000 url("../img/logo.svg") no-repeat center / contain;
+  background-origin: content-box;
+  transition: opacity 0.3s;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $orange-dark;
+    outline-offset: 3px;
+  }
+}
+
+/*--------------------------------
+お知らせ・エラー
+--------------------------------*/
+.login .message,
+.login .notice,
+.login .success {
+  margin: rem(32) 0 0;
+  padding: rem(12) rem(16);
+  background-color: $field;
+  border-left: 3px solid $orange;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+.login .notice-error {
+  background-color: #fcf0f0;
+  border-left-color: #cc1818;
+}
+
+.login .message p,
+.login .notice p,
+.login .success p,
+.login .login-error-list {
+  margin: 0;
+  @include font(13, 22);
+}
+
+.login .message a,
+.login .notice a {
+  color: $orange-dark;
+}
+
+/*--------------------------------
+フォーム
+--------------------------------*/
+.login #login form {
+  margin: rem(32) 0 0;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  overflow: visible; // hiddenだと、フォーカス枠の端が切れるため
+}
+
+.login #login label {
+  margin: 0;
+  @include font(14, 21);
+}
+
+.login #login .user-pass-wrap,
+.login #login .user-pass2-wrap,
+.login #login form p + p:not(.submit, .admin-email__details) {
+  margin-top: rem(20);
+}
+
+.login #login input[type="text"],
+.login #login input[type="password"],
+.login #login input[type="email"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: rem(48);
+  margin: rem(6) 0 0;
+  padding: rem(8) rem(14);
+  background-color: $field;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  box-shadow: none;
+  color: $black;
+  @include font(16, 24); // 16px未満だと、iPhoneで入力時に画面が拡大されるため
+  transition: background-color 0.3s, border-color 0.3s;
+
+  &:focus {
+    background-color: $white;
+    border-color: $orange-dark;
+    box-shadow: 0 0 0 1px $orange-dark;
+  }
+}
+
+.login #login .wp-pwd {
+  margin-top: rem(6);
+}
+
+.login #login .wp-pwd .password-input {
+  margin-top: 0;
+  padding-right: rem(52);
+}
+
+// パスワードの表示切り替え（入力欄と同じ高さにして、中央に揃える）
+.login .button.wp-hide-pw {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: rem(48);
+  height: rem(48);
+  padding: 0;
+  color: $black;
+  transition: color 0.3s;
+
+  &:hover {
+    color: $orange-dark;
+  }
+}
+
+.no-js.login .button.wp-hide-pw {
+  display: none;
+}
+
+.login #login form .forgetmenot {
+  float: none;
+  flex-wrap: wrap;
+  gap: rem(6);
+  min-height: 0;
+  margin-top: rem(20);
+}
+
+/*--------------------------------
+ボタン
+--------------------------------*/
+.login #login form p.submit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: rem(12);
+  margin: rem(32) 0 0;
+}
+
+.login #login .button-primary {
+  float: none;
+  flex: 0 1 rem(300);
+  min-height: 0;
+  margin: 0;
+  padding: rem(18) rem(24);
+  background-color: $black;
+  border: 1px solid $black;
+  border-radius: 2px;
+  box-shadow: none;
+  color: $white;
+  @include font(15, 22, 50, $medium);
+  text-align: center;
+  white-space: normal;
+  transition: background-color 0.3s, border-color 0.3s;
+
+  &:hover,
+  &:focus {
+    background-color: $orange-dark;
+    border-color: $orange-dark;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $orange-dark;
+    outline-offset: 3px;
+  }
+}
+
+// サブのボタン（パスワードを生成・メールアドレスを更新）
+.login #login .wp-generate-pw,
+.login #login .admin-email__actions-primary .button:not(.button-primary) {
+  flex: 0 1 rem(300);
+  min-height: 0;
+  margin: 0;
+  padding: rem(18) rem(24);
+  background-color: $white;
+  border: 1px solid $black;
+  border-radius: 2px;
+  box-shadow: none;
+  color: $black;
+  @include font(15, 22, 50, $medium);
+  text-align: center;
+  white-space: normal;
+  transition: background-color 0.3s, color 0.3s;
+
+  &:hover,
+  &:focus {
+    background-color: $black;
+    color: $white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $orange-dark;
+    outline-offset: 3px;
+  }
+}
+
+/*--------------------------------
+パスワードの再設定
+--------------------------------*/
+.login #login #pass-strength-result {
+  box-sizing: border-box;
+  margin: rem(8) 0 0;
+  @include font(13, 20);
+}
+
+.login #login .pw-weak {
+  margin: rem(12) 0 0;
+}
+
+.login #login .indicator-hint,
+.login #login #reg_passmail {
+  margin-bottom: 0;
+  @include font(13, 22);
+}
+
+/*--------------------------------
+管理者メールアドレスの確認
+--------------------------------*/
+.login #login .admin-email__heading {
+  padding: 0 0 rem(12);
+  border-bottom-color: #dddddd;
+  color: $black;
+  @include font(18, 28, null, $medium);
+}
+
+.login #login .admin-email__details {
+  margin: rem(16) 0 0;
+  @include font(14, 24);
+  overflow-wrap: anywhere;
+}
+
+.login #login .admin-email__details a,
+.login #login .admin-email__actions-secondary a {
+  color: $orange-dark;
+}
+
+.login #login .admin-email__actions-primary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: rem(12);
+  padding-top: rem(32);
+}
+
+.login #login .admin-email__actions-secondary {
+  padding-top: rem(20);
+  @include font(13, 20);
+  text-align: center;
+}
+
+/*--------------------------------
+フォーム下のリンク
+--------------------------------*/
+.login #login #nav,
+.login #login #backtoblog,
+.login #login .privacy-policy-page-link {
+  margin: rem(16) 0 0;
+  padding: 0;
+  @include font(13, 20);
+  text-align: center;
+}
+
+.login #login #nav {
+  margin-top: rem(32);
+}
+
+.login #nav a,
+.login #backtoblog a,
+.login .privacy-policy-page-link a {
+  color: $black;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-underline-position: auto;
+  transition: color 0.3s;
+
+  &:hover,
+  &:focus {
+    color: $orange-dark;
+  }
+}
+
+/*--------------------------------
+言語の切り替え
+--------------------------------*/
+.login .language-switcher {
+  box-sizing: border-box;
+  width: 100%;
+  padding: rem(8) rem(24) rem(32);
+
+  @include mq {
+    grid-column: 2;
+  }
+}
+
+.login #language-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: rem(8);
+  margin: 0;
+}
+
+.login #language-switcher label {
+  margin: 0;
+  @include font(12, 18);
+}
+
+.login #language-switcher select {
+  max-width: 100%;
+  margin: 0;
+  @include font(13, 20);
+}
+
+.login #language-switcher .button {
+  margin: 0;
+  border-color: $black;
+  color: $black;
+}
+
+/*--------------------------------
+再ログイン用の小窓（管理画面の上に重なるiframeの中）
+小窓の高さはbodyの高さから計算されるため、画面いっぱいの指定と写真を外す
+--------------------------------*/
+body.login.interim-login {
+  display: block;
+  min-height: 0;
+
+  &::before {
+    content: none;
+  }
+}
+
+.login.interim-login #login {
+  max-width: rem(420);
+  margin: 0 auto;
+  padding: rem(4) rem(24) rem(24);
+}
+
+.login.interim-login .wp-login-logo a {
+  width: rem(132);
+  padding: rem(14) rem(18);
+}
+
+.login.interim-login #login .message,
+.login.interim-login #login .notice {
+  margin: rem(16) 0 0;
+}
+
+.login.interim-login #login form {
+  margin: rem(16) 0 0;
+}
+
+.login.interim-login #login .user-pass-wrap,
+.login.interim-login #login form .forgetmenot {
+  margin-top: rem(14);
+}
+
+.login.interim-login #login form p.submit {
+  margin-top: rem(20);
+}
+
+.login.interim-login #login .button-primary {
+  padding: rem(13) rem(24);
+}

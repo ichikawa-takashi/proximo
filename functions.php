@@ -725,3 +725,30 @@ add_action('admin_enqueue_scripts', function ($hook) {
         .proximo-order-status { min-height: 1.5em; margin: 8px 0; }
     ');
 });
+
+
+/*--------------------------------
+ログイン画面のデザイン（sass/login.scss → css/login.css）
+パスワード再発行など、wp-login.phpで表示される画面すべてに適用される
+--------------------------------*/
+add_action('login_enqueue_scripts', function () {
+    wp_enqueue_style('proximo-login', get_theme_file_uri('css/login.css'), ['login'], filemtime(get_theme_file_path('css/login.css')));
+});
+
+// ロゴのリンク先・テキストを、WordPress.orgからこのサイトに変更する
+add_filter('login_headerurl', function () {
+    // 再ログイン用の小窓では、小窓の中でサイトが開いてしまわないように移動させない
+    return empty($GLOBALS['interim_login']) ? home_url('/') : '#';
+});
+add_filter('login_headertext', function () {
+    return get_bloginfo('name', 'display');
+});
+
+// 作業中にログインが切れた時に出る小窓の外枠（中身はcss/login.cssの.interim-login）
+add_action('admin_enqueue_scripts', function () {
+    wp_add_inline_style('wp-auth-check', '
+        #wp-auth-check-wrap #wp-auth-check { background-color: #fff; border-radius: 2px; }
+        #wp-auth-check-wrap .wp-auth-check-close:hover,
+        #wp-auth-check-wrap .wp-auth-check-close:focus { color: #9c5628; }
+    ');
+});
